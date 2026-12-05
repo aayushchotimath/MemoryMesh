@@ -26,6 +26,11 @@ outcomes:
 Nothing is silently overwritten: superseded, retracted, and rejected material
 stays in the ledger and remains inspectable.
 
+**Submission pack:** [`SUBMISSION/`](SUBMISSION/) — project summary, demo script,
+test results, deployment status and AI disclosure. Live demo: `<DEMO_URL>` ·
+Video: `<VIDEO_URL>`. This is a local-only prototype; see
+[`SUBMISSION/DEPLOYMENT.md`](SUBMISSION/DEPLOYMENT.md) before hosting anything.
+
 ---
 
 ## Quickstart
@@ -38,7 +43,7 @@ cd C:\Users\Aayush\Desktop\MemoryMesh
 # Install dependencies (skip if already installed)
 py -m pip install -r requirements.txt
 
-# Run the automated test suite (55 tests)
+# Run the automated test suite (58 tests)
 py -m pytest -q
 
 # Seed the Atlas scenario into data/memorymesh.db (omit --reset to keep existing data)
@@ -104,14 +109,15 @@ py -m streamlit run app.py
 
 Rule-based claim extraction and local offline repository indexing (`LocalHashEmbeddingProvider` + `DeterministicAIProvider`) are active by default with **zero paid APIs required**.
 
-- **Gemini (`GEMINI_API_KEY` / `GEMINI_MODEL`):** Enables optional Gemini prose extraction and repository Q&A/embeddings synthesis (default model `gemini-1.5-flash`, with rate-limit retries and automatic offline fallback).
+- **Gemini (`GEMINI_API_KEY` / `GEMINI_MODEL`):** Enables optional Gemini prose extraction, repository Q&A synthesis and embeddings, with retries and automatic offline fallback. Without `GEMINI_MODEL`, Q&A defaults to `gemini-2.5-flash` and extraction to `gemini-1.5-flash`; embeddings use `text-embedding-004`. These paths have not been run against a live key, so set `GEMINI_MODEL` explicitly. See [`SUBMISSION/AI_DISCLOSURE.md`](SUBMISSION/AI_DISCLOSURE.md).
 - **GitHub (`GITHUB_TOKEN`):** Optional personal access token for private repositories or higher GitHub REST API rate limits; public GitHub URLs clone without authentication. Tokens are scrubbed by `redact_secrets()` and passed to git only via `http.extraHeader`.
 
 ```powershell
 $env:GEMINI_API_KEY = "..."
 $env:GEMINI_MODEL = "gemini-1.5-flash"   # optional
 $env:GITHUB_TOKEN = "ghp_..."            # optional, for private GitHub repos
-py -m streamlit run app.py
+$env:PYTHONPATH = "src"
+py -m memorymesh.api
 ```
 
 No live external LLM API key is required for any automated test or benchmark.
@@ -159,8 +165,9 @@ After fresh seeding, the projection contains 6 facts (4 current, 2 historical),
 - `backend` Python 3.10, valid `2026-10-01` → `2026-10-12` (`superseded`)
 - `cache` Redis, valid `2026-10-20` → `2026-10-22` (`superseded`)
 
-**Deterministic conflict recommendation:** Python 3.12 (`score 0.860` vs `0.562`,
-margin `0.298`), with factor explanation citing higher authority (`0.90` vs
+**Deterministic conflict recommendation:** Python 3.12 (`score 0.859` vs `0.561`,
+margin `0.298`, as printed by `demo/run_demo.py` on 2026-12-05; the recency factor
+depends on the current date, so exact scores can drift slightly), with factor explanation citing higher authority (`0.90` vs
 `0.35`) and confidence (`0.95` vs `0.55`). Genuine conflicts are never
 auto-resolved on score alone; an operator resolves or defers (`Keep unresolved`)
 in the UI.
@@ -325,7 +332,8 @@ web/                           React 18 + TypeScript + Vite web app (see docs/PH
   src/pages/                   Home, Overview, Ingest, Explorer, Graph, Ask, Memory, Conflicts
   src/styles.css               Design system tokens and components
   src/GraphCanvas.tsx          Cytoscape wrapper
-helvetica-255/                 Helvetica font files served at /fonts
+helvetica-255/                 Licensed Helvetica files served at /fonts (git-ignored; falls back to Arial)
+SUBMISSION/                    Phase 3 submission pack (summary, demo script, tests, deployment, AI disclosure)
 docs/PHASE2_BRAND_AND_DESIGN.md  Audit, positioning, voice, design system, IA
 src/memorymesh/
   __init__.py                  Version (2.0.0), OUTCOMES, status constants
@@ -367,7 +375,7 @@ scripts/
   generate_backend_doc.py      DOCX + visual flow diagram generator
 assets/cytoscape.min.js        Offline graph rendering
 assets/CYTOSCAPE_LICENSE.txt   Cytoscape MIT license
-tests/                         55 automated tests (test_api.py covers the web API)
+tests/                         58 automated tests (test_api.py covers the web API, test_packaging.py the install metadata)
 ```
 
 ### Environment variables
@@ -377,7 +385,7 @@ tests/                         55 automated tests (test_api.py covers the web AP
 | `MEMORYMESH_DB` | SQLite database path | `data/memorymesh.db` |
 | `MEMORYMESH_PROJECT` | Project id | `atlas` |
 | `GEMINI_API_KEY` | Enable optional Gemini extraction & repo Q&A synthesis | unset |
-| `GEMINI_MODEL` | Gemini model name | `gemini-1.5-flash` |
+| `GEMINI_MODEL` | Gemini model name | `gemini-2.5-flash` (Q&A), `gemini-1.5-flash` (extraction) |
 | `GITHUB_TOKEN` | Optional GitHub PAT for private repos / higher API limits | unset |
 | `MEMORYMESH_HOST` | Web API bind address | `127.0.0.1` |
 | `MEMORYMESH_PORT` | Web API port | `8000` |
@@ -394,7 +402,12 @@ the UI, demo scripts, or tests.
 py -m pytest -q
 ```
 
-Recorded result: **55 passed** (exit code 0), plus 5-repo real GitHub benchmarks saved in `data/phase1_benchmarks.json` (`django/django`, `microsoft/vscode`, `langchain-ai/langchain`, `pytorch/pytorch`, `kubernetes/kubernetes`).
+Recorded result on 2026-12-05: **58 passed** (exit code 0). `npm run build` and
+both Atlas walkthroughs also passed; details are in
+[`SUBMISSION/TEST_RESULTS.md`](SUBMISSION/TEST_RESULTS.md). Phase 1 benchmark
+results for 5 real GitHub repositories (`django/django`, `microsoft/vscode`,
+`langchain-ai/langchain`, `pytorch/pytorch`, `kubernetes/kubernetes`) are in
+`data/phase1_benchmarks.json`; they were not re-run for Phase 3.
 
 Coverage includes:
 
@@ -441,11 +454,13 @@ This is a local-first engineering prototype, not a multi-tenant production servi
   runtime/cache/database statements rather than arbitrary prose; optional Gemini
   extraction was not exercised against a live API key.
 - **Valid time is day-precision.** Transaction time is microsecond ISO UTC.
-- **MCP server and Typer CLI (`memorymesh.cli:main`) are out of scope for this phase.**
-  Use `scripts/seed_demo.py`, `demo/run_demo.py`, and `app.py`.
+- **There is no MCP server or `memorymesh` CLI.** Use `scripts/seed_demo.py`,
+  `demo/run_demo.py`, the web app (`memorymesh-web` / `py -m memorymesh.api`) and `app.py`.
 - **UI tables are rendered as HTML** to avoid a pandas/pyarrow dependency.
 - **The web API has no authentication** and binds to `127.0.0.1` by default.
-  Don't expose it on a network. Ingestion jobs live in memory; restarting the
+  Don't expose it on a network: anyone who can reach it can wipe the database
+  (`POST /api/demo/seed` with `reset`) and index any local folder. The full
+  blocker list is in [`SUBMISSION/DEPLOYMENT.md`](SUBMISSION/DEPLOYMENT.md). Ingestion jobs live in memory; restarting the
   server forgets running jobs (finished snapshots are in SQLite). One mapping
   runs at a time.
 - **The web bundle is one ~740 KB chunk** (Cytoscape is most of it). Fine

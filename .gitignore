@@ -17,3 +17,8 @@ web/dist/
 helvetica-255/
 .env
 .env.*
+
+# Editor/agent tool caches and local links
+.impeccable/hook.cache.json
+data/skills/
+*.mp4

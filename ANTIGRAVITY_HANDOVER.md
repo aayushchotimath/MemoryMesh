@@ -2,7 +2,7 @@
 
 **Project:** MemoryMesh — temporal, conflict-aware engineering knowledge memory  
 **Location:** `C:\Users\Aayush\Desktop\MemoryMesh`  
-**Status:** **Phase 2 (brand + web app) complete, awaiting approval for Phase 3.** `55 passed` in `pytest`. The main UI is now the React app in `web/`, served by `src/memorymesh/api.py`; the Streamlit `app.py` is kept as a legacy UI. See section 9 for the latest state. Sections 1–8 are the earlier history and their test counts are historical.
+**Status:** **Phase 3 readiness in progress on branch `phase-3-readiness`** — validation, packaging fix and the `SUBMISSION/` pack; not deployed (see `SUBMISSION/DEPLOYMENT.md`). `58 passed` in `pytest` on 2026-12-05. Phase 2 (brand + web app) is complete. The main UI is now the React app in `web/`, served by `src/memorymesh/api.py`; the Streamlit `app.py` is kept as a legacy UI. See section 9 for the latest state. Sections 1–8 are the earlier history and their test counts are historical.
 
 ---
 

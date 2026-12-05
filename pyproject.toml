@@ -4,13 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "memorymesh"
-version = "0.1.0"
+version = "2.0.0"
 description = "Temporal, conflict-aware engineering knowledge memory"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 dependencies = [
   "networkx>=3.2",
+  "numpy>=1.26",
   "pydantic>=2.6",
   "rapidfuzz>=3.6",
   "python-dateutil>=2.8",
@@ -26,7 +27,6 @@ dev = [
 ]
 
 [project.scripts]
-memorymesh = "memorymesh.cli:main"
 memorymesh-web = "memorymesh.api:main"
 
 [tool.hatch.build.targets.wheel]
