@@ -40,3 +40,6 @@ BACKEND_ARCHITECTURE_AND_WORKFLOW.docx
 data/demo_graph.json
 # Office lock files
 ~$*
+
+# The published walkthrough (compressed) is the one video kept in Git
+!docs/media/walkthrough.mp4

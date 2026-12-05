@@ -1,6 +1,15 @@
-# MemoryMesh
+<p align="center">
+  <img src="docs/media/poster.svg" width="100%" alt="MemoryMesh: long-term AI memory that knows what changed, when it changed and who said so. SNH'26, AI track, problem SNH-AI-03.">
+</p>
 
-**Understand any codebase. Remember why it works.**
+<p align="center">
+  <a href="https://memorymesh-demo.onrender.com"><img alt="Live demo: read-only" src="https://img.shields.io/badge/live%20demo-read--only-34C759?style=for-the-badge"></a>
+  <a href="docs/media/walkthrough.mp4"><img alt="Walkthrough video, 3:41" src="https://img.shields.io/badge/walkthrough-3%3A41-AF52DE?style=for-the-badge"></a>
+  <img alt="85 tests passing" src="https://img.shields.io/badge/tests-85%20passing-007AFF?style=for-the-badge">
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-FF9500?style=for-the-badge"></a>
+</p>
+
+<h3 align="center">Understand any codebase. Remember why it works.</h3>
 
 MemoryMesh turns complex software repositories into living knowledge graphs,
 connecting code, architecture, decisions and changes over time. It remembers
@@ -10,6 +19,62 @@ It runs locally: one SQLite file, a hash-chained event ledger, deterministic
 conflict arbitration, bitemporal queries, Graphify-compatible `graph.json`
 import/export, and a React web app (`web/`) served by a small JSON API
 (`src/memorymesh/api.py`). The original Streamlit UI (`app.py`) still works.
+
+## 🎬 Walkthrough
+
+<p align="center">
+  <a href="docs/media/walkthrough.mp4"><img src="docs/media/teaser.gif" width="100%" alt="Short preview: the Atlas graph rewinding in time, a conflict scored 0.86 vs 0.56, and the graph of this repository"></a>
+</p>
+<p align="center">
+  <a href="docs/media/walkthrough.mp4"><b>▶ Watch the full narrated walkthrough</b></a> · 3:41 · subtitled
+</p>
+
+## ✨ How it works
+
+```mermaid
+flowchart LR
+    S["📄 Sources<br/>docs, chats, code, Graphify"] --> R["🔎 Read<br/>parsers + rule-based extraction"]
+    R --> D{"⚖️ Decide<br/>add · replace · keep both<br/>conflict · reject · skip"}
+    D --> M[("🧠 Remember<br/>facts with 2 dates<br/>hash-chained ledger")]
+    M --> A["💬 Serve<br/>graph · ask · timeline · conflicts"]
+    D -. sources disagree .-> P(["🙋 A person decides"])
+    P -.-> M
+    classDef s fill:#FDEBDD,stroke:#F2762E,color:#1C1C1E
+    classDef r fill:#FBE3EF,stroke:#E0569B,color:#1C1C1E
+    classDef d fill:#EEE5FA,stroke:#8E5BD6,color:#1C1C1E
+    classDef m fill:#E2EBFD,stroke:#2F6BEA,color:#1C1C1E
+    classDef a fill:#DFF3E9,stroke:#2E9F6B,color:#1C1C1E
+    class S s
+    class R r
+    class D,P d
+    class M m
+    class A a
+```
+
+## 📸 Snapshots
+
+<p align="center"><img src="docs/media/home.png" width="100%" alt="MemoryMesh landing page"><br/><sub>Paste a repository, get a memory graph that remembers why</sub></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/graph.png" alt="Atlas knowledge graph"><br/><sub><b>Graph</b> · solid is current, dashed is contested, dotted is history</sub></td>
+    <td width="50%"><img src="docs/media/memory-timeline.png" alt="Memory page comparing what was true with what was known"><br/><sub><b>Memory</b> · what was true vs what the team knew, on any date</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/ask-with-sources.png" alt="Ask page answering with cited sources"><br/><sub><b>Ask</b> · every answer cites its sources and flags disagreement</sub></td>
+    <td><img src="docs/media/conflict-scoring.png" alt="Conflict between two claims with factor scores"><br/><sub><b>Conflicts</b> · both claims kept, scored 0.86 vs 0.56, a person decides</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/repo-mapping.png" alt="Mapping this repository"><br/><sub><b>Map a repo</b> · unchanged files are skipped, so re-mapping took 2.2 s</sub></td>
+    <td><img src="docs/media/repo-overview.png" alt="Repository overview"><br/><sub><b>Overview</b> · 117 files and 3,755 facts, every one with a source</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/repo-graph.png" alt="Graph of this repository"><br/><sub><b>Code graph</b> · 1,466 modules, classes and functions</sub></td>
+    <td><img src="docs/media/repo-ask.png" alt="Asking where the public API is defined"><br/><sub><b>Ask about code</b> · answers cite file and line</sub></td>
+  </tr>
+</table>
+
+---
 
 The bundled fictional project is **Atlas**. It demonstrates all six ingestion
 outcomes:
@@ -28,7 +93,7 @@ stays in the ledger and remains inspectable.
 
 **Submission pack:** [`SUBMISSION/`](SUBMISSION/) — project summary, demo script,
 test results, deployment status and AI disclosure. Live demo (read-only): <https://memorymesh-demo.onrender.com> ·
-Video: `<VIDEO_URL>`. The full app is local-only. The public demo runs in a
+Video: [`docs/media/walkthrough.mp4`](docs/media/walkthrough.mp4). The full app is local-only. The public demo runs in a
 separate **read-only demo mode** (`MEMORYMESH_DEMO_MODE=read_only`) with fresh
 Atlas data, and the API refuses every write. It is configured for Render's free
 plan in `render.yaml`, which means cold starts after 15 idle minutes and data

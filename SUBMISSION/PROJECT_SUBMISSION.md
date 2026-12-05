@@ -2,9 +2,9 @@
 
 **Understand any codebase. Remember why it works.**
 
-- Repository: <https://github.com/aayushchotimath/MemoryMesh> (private)
+- Repository: <https://github.com/aayushchotimath/MemoryMesh>
 - Live demo: <https://memorymesh-demo.onrender.com> (read-only Atlas demo; first visit after 15 idle minutes takes about a minute)
-- Demo video: `<VIDEO_URL>`
+- Demo video: <https://github.com/aayushchotimath/MemoryMesh/blob/main/docs/media/walkthrough.mp4> (3:41, narrated, subtitled)
 - Version: 2.0.0 · Licence: Apache-2.0 · Status as of 2026-12-05: local-first prototype
 
 ## Problem
