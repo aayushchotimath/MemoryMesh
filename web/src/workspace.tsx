@@ -9,6 +9,7 @@ interface Health {
   gemini: boolean;
   github_token: boolean;
   default_project: string;
+  read_only?: boolean;
 }
 
 interface Toast {

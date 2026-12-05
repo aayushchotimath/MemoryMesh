@@ -28,8 +28,11 @@ stays in the ledger and remains inspectable.
 
 **Submission pack:** [`SUBMISSION/`](SUBMISSION/) — project summary, demo script,
 test results, deployment status and AI disclosure. Live demo: `<DEMO_URL>` ·
-Video: `<VIDEO_URL>`. This is a local-only prototype; see
-[`SUBMISSION/DEPLOYMENT.md`](SUBMISSION/DEPLOYMENT.md) before hosting anything.
+Video: `<VIDEO_URL>`. The full app is local-only. The public demo runs in a
+separate **read-only demo mode** (`MEMORYMESH_DEMO_MODE=read_only`) with fresh
+Atlas data, and the API refuses every write. It is configured for Render's free
+plan in `render.yaml`, which means cold starts after 15 idle minutes and data
+reset on every restart. See [`SUBMISSION/DEPLOYMENT.md`](SUBMISSION/DEPLOYMENT.md).
 
 ---
 
@@ -43,7 +46,7 @@ cd C:\Users\Aayush\Desktop\MemoryMesh
 # Install dependencies (skip if already installed)
 py -m pip install -r requirements.txt
 
-# Run the automated test suite (58 tests)
+# Run the automated test suite (85 tests)
 py -m pytest -q
 
 # Seed the Atlas scenario into data/memorymesh.db (omit --reset to keep existing data)
@@ -375,7 +378,7 @@ scripts/
   generate_backend_doc.py      DOCX + visual flow diagram generator
 assets/cytoscape.min.js        Offline graph rendering
 assets/CYTOSCAPE_LICENSE.txt   Cytoscape MIT license
-tests/                         58 automated tests (test_api.py covers the web API, test_packaging.py the install metadata)
+tests/                         85 automated tests (test_api.py: web API; test_demo_mode.py: read-only demo; test_packaging.py: install metadata)
 ```
 
 ### Environment variables
@@ -388,7 +391,8 @@ tests/                         58 automated tests (test_api.py covers the web AP
 | `GEMINI_MODEL` | Gemini model name | `gemini-2.5-flash` (Q&A), `gemini-1.5-flash` (extraction) |
 | `GITHUB_TOKEN` | Optional GitHub PAT for private repos / higher API limits | unset |
 | `MEMORYMESH_HOST` | Web API bind address | `127.0.0.1` |
-| `MEMORYMESH_PORT` | Web API port | `8000` |
+| `MEMORYMESH_PORT` | Web API port (falls back to `PORT`) | `8000` |
+| `MEMORYMESH_DEMO_MODE` | `read_only` = public read-only demo with fresh Atlas data | unset (writable) |
 | `MEMORYMESH_API` | Where `npm run dev` proxies `/api` | `http://127.0.0.1:8000` |
 
 `app.py` inserts `src/` into `sys.path`; `PYTHONPATH=src` is not required for
@@ -402,7 +406,7 @@ the UI, demo scripts, or tests.
 py -m pytest -q
 ```
 
-Recorded result on 2026-12-05: **58 passed** (exit code 0). `npm run build` and
+Recorded result on 2026-12-06: **85 passed** (exit code 0). `npm run build` and
 both Atlas walkthroughs also passed; details are in
 [`SUBMISSION/TEST_RESULTS.md`](SUBMISSION/TEST_RESULTS.md). Phase 1 benchmark
 results for 5 real GitHub repositories (`django/django`, `microsoft/vscode`,

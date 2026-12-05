@@ -1,5 +1,47 @@
 # Test results
 
+## 2026-12-06 — read-only demo mode and Render configuration
+
+| Check | Command | Result |
+|---|---|---|
+| Python test suite | `py -m pytest -q` | **85 passed**, exit 0, 9.6 s |
+| Clean frontend install | `cd web; npm ci --include=dev` | Exit 0. npm 12 warned that esbuild's install script was not approved; the build still succeeded |
+| Web production build | `npm run build` | **Passed**, exit 0 (JS 742.55 kB, gzip 232.46 kB) |
+| Hosted-start simulation | `PORT=10000`, `MEMORYMESH_DEMO_MODE=read_only`, `py -m memorymesh.api` on 127.0.0.1 | Started on port 10000, Atlas seeded into `data/demo_public.db`, health `read_only=true`, chain verified |
+| Fail-closed starts | as below | All three refused to start |
+
+New tests:
+- `tests/test_demo_mode.py` (26): every write route returns 403. The routes covered:
+  - reset/seed, claims, extract, Graphify import;
+  - repository lookup and ingest;
+  - conflict resolve and keep-open;
+  - `PUT`/`DELETE`/`PATCH`, a trailing-slash variant, and `POST` to the SPA.
+
+  Further cases:
+  - Atlas reads work: health, overview, graph time travel, timeline, conflicts, ask.
+  - The SQLite connection rejects writes.
+  - Bodies over 16 KB and chunked bodies are refused.
+  - Each start re-seeds fresh data.
+  - Bad or missing settings and a missing seed refuse to start.
+  - The writable app refuses to bind to `0.0.0.0`.
+- `tests/test_packaging.py` (+1): `requirements-web.txt` covers every third-party import.
+
+Fail-closed checks, run by hand:
+- `RENDER=true` without demo mode → `Refusing to start: running on Render without MEMORYMESH_DEMO_MODE=read_only.`
+- `MEMORYMESH_DEMO_MODE=true` → `Refusing to start: MEMORYMESH_DEMO_MODE must be 'read_only', got 'true'.`
+- `MEMORYMESH_HOST=0.0.0.0` without demo mode → `Refusing to bind the writable app to 0.0.0.0 ...`
+
+Against the simulated hosted server:
+- `POST /api/conflicts/x/resolve` → 403.
+- `POST /api/demo/seed {"reset": true}` → 403.
+- `POST /api/ask` → 200 with a cited fact.
+- `/app/graph` → 200.
+- In the browser, clicking **Keep "Python 3.12"** showed the read-only message and the conflict stayed open.
+
+Public deployment results are recorded in `SUBMISSION/DEPLOYMENT.md` once the URL has been checked.
+
+## 2026-12-05 — Phase 3 readiness
+
 Run on 2026-12-05 on branch `phase-3-readiness` (base `175280e`).
 Machine: Windows 11 Home, Python 3.14.5, Node 24.22.1, npm 12.0.2.
 Only results observed in this run are recorded here.

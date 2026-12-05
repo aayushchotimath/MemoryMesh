@@ -33,9 +33,9 @@ from starlette.staticfiles import StaticFiles
 
 from . import __version__
 from . import query as q
-from .config import PROJECT_ROOT as ROOT, db_path, project_id as default_project_id
+from .config import DATA_DIR, PROJECT_ROOT as ROOT, db_path, project_id as default_project_id
 from .db import connect, init_db
-from .demo_data import reset_database, seed_atlas, seed_demo
+from .demo_data import ATLAS_JSONL, reset_database, seed_atlas, seed_demo
 from .events import verify_chain
 from .export import graphify_payload
 from .extract import extract_rule_based, extract_with_gemini, gemini_available
@@ -76,11 +76,99 @@ def _db_file() -> Path:
     return Path(os.environ.get("MEMORYMESH_DB") or db_path())
 
 
+# ---------------------------------------------------------------------------
+# Read-only public demo mode
+# ---------------------------------------------------------------------------
+
+DEMO_MODE_ENV = "MEMORYMESH_DEMO_MODE"
+DEMO_DB_DEFAULT = DATA_DIR / "demo_public.db"
+# In demo mode every non-GET request is refused except these, which only read.
+DEMO_READ_ONLY_POSTS = frozenset({"/api/ask", "/api/impact", "/api/compare"})
+DEMO_MAX_BODY = 16 * 1024
+DEMO_REFUSAL = "This is a read-only public demo. Run MemoryMesh locally to add or change data."
+
+
+def demo_mode() -> bool:
+    """True when the read-only demo is on. Fails closed on any ambiguous setting."""
+
+    raw = os.environ.get(DEMO_MODE_ENV, "").strip().lower()
+    if not raw:
+        if os.environ.get("RENDER"):
+            # Render sets RENDER=true. Never serve the writable app publicly by accident.
+            raise RuntimeError(
+                f"Refusing to start: running on Render without {DEMO_MODE_ENV}=read_only."
+            )
+        return False
+    if raw != "read_only":
+        raise RuntimeError(f"Refusing to start: {DEMO_MODE_ENV} must be 'read_only', got {raw!r}.")
+    return True
+
+
+def prepare_demo_database() -> Path:
+    """Recreate the Atlas database from the bundled seed. Raises if anything is missing."""
+
+    if not ATLAS_JSONL.is_file():
+        raise RuntimeError(f"Refusing to start demo mode: seed data not found at {ATLAS_JSONL}.")
+    path = _db_file() if os.environ.get("MEMORYMESH_DB") else DEMO_DB_DEFAULT
+    os.environ["MEMORYMESH_DB"] = str(path)
+    pid = default_project_id()
+    seed_atlas(path, pid, reset=True)
+    conn = connect(path)
+    try:
+        facts = conn.execute("SELECT COUNT(*) FROM facts WHERE project_id=?", (pid,)).fetchone()[0]
+        ok, _ = verify_chain(conn)
+        # Read-only connections can't open a WAL database without its -shm file.
+        conn.execute("PRAGMA journal_mode=DELETE")
+    finally:
+        conn.close()
+    if not facts or not ok:
+        raise RuntimeError("Refusing to start demo mode: the Atlas seed produced no facts or a broken ledger.")
+    return path
+
+
+DEMO = demo_mode()
+
+
 def _conn() -> sqlite3.Connection:
     path = _db_file()
+    if DEMO:
+        # Second line of defence: the database itself refuses writes in demo mode.
+        conn = sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True, timeout=15)
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys=ON")
+        return conn
     if not path.exists():
         init_db(path, project=default_project_id())
     return connect(path)
+
+
+class ReadOnlyDemoMiddleware:
+    """Reject every request that could change data, before it reaches a handler."""
+
+    def __init__(self, app: Any) -> None:
+        self.app = app
+
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope["type"] == "http":
+            method = scope["method"].upper()
+            path = scope["path"].rstrip("/") or "/"
+            headers = dict(scope.get("headers") or [])
+            refused: tuple[int, str] | None = None
+            if method not in {"GET", "HEAD"}:
+                if method != "POST" or path not in DEMO_READ_ONLY_POSTS:
+                    refused = (403, DEMO_REFUSAL)
+                else:
+                    try:
+                        size = int(headers.get(b"content-length", b"0"))
+                    except ValueError:
+                        size = DEMO_MAX_BODY + 1
+                    if size > DEMO_MAX_BODY or b"transfer-encoding" in headers:
+                        refused = (413, "Request body too large for the public demo.")
+            if refused:
+                response = _json({"error": refused[1], "read_only": True}, refused[0])
+                await response(scope, receive, send)
+                return
+        await self.app(scope, receive, send)
 
 
 def _json(data: Any, status: int = 200) -> Response:
@@ -187,6 +275,7 @@ def health(conn: sqlite3.Connection, request: Request, body: dict[str, Any]) -> 
         "gemini": gemini_available(),
         "github_token": bool(os.environ.get("GITHUB_TOKEN")),
         "default_project": default_project_id(),
+        "read_only": DEMO,
     }
 
 
@@ -875,7 +964,10 @@ async def spa(request: Request) -> Response:
     )
 
 
-def build_app() -> Starlette:
+def build_app(demo: bool | None = None) -> Starlette:
+    demo = DEMO if demo is None else demo
+    if demo:
+        prepare_demo_database()
     api = [
         Route("/health", endpoint(health)),
         Route("/projects", endpoint(projects)),
@@ -914,18 +1006,27 @@ def build_app() -> Starlette:
     if FONT_DIR.exists():
         routes.append(Mount("/fonts", app=StaticFiles(directory=FONT_DIR), name="fonts"))
     routes.append(Route("/{path:path}", spa))
-    return Starlette(routes=routes)
+    starlette = Starlette(routes=routes)
+    return ReadOnlyDemoMiddleware(starlette) if demo else starlette  # type: ignore[return-value]
 
 
 app = build_app()
+
+LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 
 
 def main() -> None:
     import uvicorn
 
     host = os.environ.get("MEMORYMESH_HOST", "127.0.0.1")
-    port = int(os.environ.get("MEMORYMESH_PORT", "8000"))
-    uvicorn.run(app, host=host, port=port, log_level="warning")
+    # MEMORYMESH_PORT for local use; PORT is what hosts such as Render provide.
+    port = int(os.environ.get("MEMORYMESH_PORT") or os.environ.get("PORT") or "8000")
+    if host not in LOOPBACK and not DEMO:
+        raise SystemExit(
+            f"Refusing to bind the writable app to {host}: it has no authentication. "
+            f"Use 127.0.0.1, or set {DEMO_MODE_ENV}=read_only for the public demo."
+        )
+    uvicorn.run(app, host=host, port=port, log_level="warning", proxy_headers=True)
 
 
 if __name__ == "__main__":

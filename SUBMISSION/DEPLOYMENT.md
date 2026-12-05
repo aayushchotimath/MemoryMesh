@@ -1,10 +1,87 @@
 # Deployment
 
-**Status (2026-12-05): local only. Do not host this build on a network.**
-The API has no authentication, and several endpoints can read the host's files or
-erase all data (see "Blockers"). Demo URL: `<DEMO_URL — not deployed>`.
+MemoryMesh runs in two separate modes:
 
-## Run locally
+| | Local app | Public demo |
+|---|---|---|
+| Where | Your machine, `127.0.0.1` only | Render free web service (`render.yaml`) |
+| Data | Your SQLite file (`data/memorymesh.db` by default) | Fresh Atlas, seeded from `demo/seed_atlas.jsonl` on every start |
+| Writes | All features: map repositories, add claims, resolve conflicts | **Refused by the API** (HTTP 403) |
+| Setting | `MEMORYMESH_DEMO_MODE` unset | `MEMORYMESH_DEMO_MODE=read_only` |
+
+Demo URL: `<DEMO_URL>` (filled in once deployed and checked).
+
+The writable app has no authentication and must never be hosted. Everything under
+"Blockers" below still applies to it.
+
+## Public read-only demo
+
+### What demo mode does (`src/memorymesh/api.py`)
+
+- **Writes are refused before any handler runs.** Only `GET`/`HEAD` and three
+  read-only `POST` routes are allowed: `/api/ask`, `/api/impact` and `/api/compare`.
+  Everything else returns 403 with `"read_only": true`. That covers repository
+  mapping and lookup, claims, text extraction, Graphify import, database
+  reset/seed, and conflict resolve and keep-open.
+- **The database is opened read-only** (`mode=ro`), so a write that got past the
+  first check would still fail.
+- **Request bodies are capped** at 16 KB; chunked bodies are refused.
+- **Fresh data on every start.** The Atlas database is rebuilt from the bundled
+  seed and checked: it must have facts and a verified hash chain. Nothing is
+  committed; the generated `data/demo_public.db` is git-ignored.
+- **It fails closed.** The service refuses to start if:
+  - `MEMORYMESH_DEMO_MODE` has any value other than `read_only`;
+  - it runs on Render (`RENDER` is set) without that setting;
+  - the seed file is missing, or seeding produces no facts or a broken chain.
+- **The writable app won't bind publicly.** Binding to anything other than
+  `127.0.0.1`, `localhost` or `::1` is refused unless demo mode is on.
+- **No secrets.** No Gemini or GitHub key is needed or set, and the licensed
+  fonts are not in Git, so the demo uses the Arial fallback.
+- **UI.** Shows a read-only banner and hides "Add to memory". This is only a
+  convenience; the API enforces the rules.
+
+### Render configuration (`render.yaml`)
+
+One free Python web service builds the React app and runs the API.
+
+- Build: `pip install -r requirements-web.txt && cd web && npm ci --include=dev && npm run build`
+  (`requirements-web.txt` leaves out Streamlit and pytest).
+- Start: `python -m memorymesh.api`, which binds `0.0.0.0` on Render's `PORT`.
+- Health check: `/api/health`, which also verifies the ledger.
+- Environment: `MEMORYMESH_DEMO_MODE=read_only`, `MEMORYMESH_HOST=0.0.0.0`,
+  `PYTHONPATH=src`, `PYTHON_VERSION=3.14.10`.
+- Branch `phase-3-readiness`. It redeploys on each push to that branch.
+
+To deploy: in the Render dashboard, choose **New → Blueprint**, connect GitHub,
+pick `aayushchotimath/MemoryMesh` and branch `phase-3-readiness`, then
+**Deploy Blueprint**. Choose the free plan; no payment method is needed.
+
+### Try demo mode locally
+
+This uses its own database (`data/demo_public.db`), so your local data is untouched.
+
+```powershell
+$env:PYTHONPATH = "src"
+$env:MEMORYMESH_DEMO_MODE = "read_only"
+$env:MEMORYMESH_PORT = "8010"
+py -m memorymesh.api          # http://127.0.0.1:8010/app, read-only
+Remove-Item Env:MEMORYMESH_DEMO_MODE, Env:MEMORYMESH_PORT   # back to the writable app afterwards
+```
+
+### Free-plan limits
+
+Checked against Render's documentation on 2026-12-06.
+
+- **Spins down after 15 minutes without traffic.** The next visit waits about
+  one minute while it starts again.
+- **Data resets.** The filesystem is ephemeral and wiped on every spin-down,
+  restart or redeploy. Demo mode re-seeds Atlas each time, so this is expected.
+- **Small instance.** 0.1 CPU and 512 MB RAM; a single instance; no persistent disk.
+- **750 free instance hours per workspace per month.** Render suspends free
+  services if they run out.
+- **May restart at any time.** Render may restart a free service whenever it chooses.
+
+## Run locally (writable)
 
 Requirements: Python ≥ 3.11 (tested on 3.14.5) and Node 20+ (tested on 24.22.1).
 Commands below are for Windows PowerShell.
@@ -36,8 +113,10 @@ and run `cd web; npm run dev`, then open <http://localhost:5173>.
 |---|---|---|---|
 | `MEMORYMESH_DB` | `config.py`, `api.py`, `app.py` | `data/memorymesh.db` | SQLite file |
 | `MEMORYMESH_PROJECT` | `config.py`, `app.py` | `atlas` | Default project |
-| `MEMORYMESH_HOST` | `api.py` | `127.0.0.1` | Bind address — keep it on loopback |
-| `MEMORYMESH_PORT` | `api.py` | `8000` | Port |
+| `MEMORYMESH_HOST` | `api.py` | `127.0.0.1` | Bind address. Anything other than loopback is refused unless demo mode is on |
+| `MEMORYMESH_PORT` | `api.py` | `8000` | Port (takes precedence over `PORT`) |
+| `PORT` | `api.py` | unset | Port provided by hosts such as Render (10000 there) |
+| `MEMORYMESH_DEMO_MODE` | `api.py` | unset (writable) | `read_only` turns on the public demo; any other value refuses to start |
 | `MEMORYMESH_API` | `web/vite.config.ts` | `http://127.0.0.1:8000` | Dev-server proxy target |
 | `GITHUB_TOKEN` | `api.py`, `repo/git_connector.py` | unset | Private repositories, higher GitHub rate limits |
 | `GEMINI_API_KEY` | `ai.py`, `extract.py` | unset | Turns on optional Gemini paths |
@@ -51,10 +130,12 @@ and run `cd web; npm run dev`, then open <http://localhost:5173>.
 - Fonts: `helvetica-255/` is licensed and not in Git. Without it the `/fonts`
   route is skipped and the app falls back to Arial.
 
-## Blockers before any hosting
+## Blockers before hosting the writable app
 
-Each item below was confirmed in the code and must be fixed before the app is
-reachable by anyone else.
+Each item below was confirmed in the code. All of them apply to the full writable
+app. The read-only demo handles 2, 3 and 4 by refusing every write route, and
+avoids 6, 9–12 and 14 because it holds no secrets and only seeded data. Items 1,
+5, 7, 8, 13, 15 and 16 still need work before the writable app can be hosted.
 
 ### Security
 
@@ -112,7 +193,8 @@ reachable by anyone else.
 
 ## Suggested order
 
-1. Turn off the reset endpoint and local-path ingestion behind a `HOSTED` mode flag.
+1. Done for the demo: `MEMORYMESH_DEMO_MODE=read_only` blocks every write.
+   A hosted *writable* build still needs everything below.
 2. Add authentication, roles, CSRF protection, HTTPS and a reverse proxy.
 3. Add rate limits and job and size caps, and move the Gemini key to a header.
 4. Add a persistent volume, backups, and a single-worker deployment (or a job queue).

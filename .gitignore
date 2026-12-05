@@ -22,3 +22,6 @@ helvetica-255/
 .impeccable/hook.cache.json
 data/skills/
 *.mp4
+
+# Local-only demo recordings and private artefacts (never commit)
+demo/local-only/

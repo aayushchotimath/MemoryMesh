@@ -1,0 +1,9 @@
+# Runtime dependencies for the web API only (hosted demo). Excludes Streamlit and pytest.
+networkx>=3.2
+numpy>=1.26
+pydantic>=2.6
+rapidfuzz>=3.6
+python-dateutil>=2.8
+PyYAML>=6.0
+starlette>=0.40
+uvicorn>=0.30

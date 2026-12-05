@@ -50,6 +50,16 @@ def test_requirements_txt_covers_pyproject():
     assert _declared() <= req
 
 
+def test_hosted_requirements_cover_every_import():
+    hosted = {
+        line.split(">")[0].split("=")[0].strip().lower()
+        for line in (ROOT / "requirements-web.txt").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    }
+    missing = {m for m in _third_party_imports() if DIST.get(m, m).lower() not in hosted}
+    assert not missing, f"requirements-web.txt is missing: {sorted(missing)}"
+
+
 def test_console_scripts_resolve_and_version_matches():
     meta = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert meta["project"]["version"] == memorymesh.__version__

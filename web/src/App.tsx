@@ -154,9 +154,10 @@ function Shell({ children }: { children: ReactNode }) {
   const [navOpen, setNavOpen] = useState(false);
   useEffect(() => setNavOpen(false), [path]);
   const isRepo = project?.kind === "repository";
+  const readOnly = !!health?.read_only;
   const nav = [
     { to: "/app", label: "Overview", icon: <Icon.Overview /> },
-    { to: "/app/ingest", label: "Add to memory", icon: <Icon.Plus /> },
+    ...(readOnly ? [] : [{ to: "/app/ingest", label: "Add to memory", icon: <Icon.Plus /> }]),
     ...(isRepo ? [{ to: "/app/explore", label: "Explorer", icon: <Icon.Folder /> }] : []),
     { to: "/app/graph", label: "Graph", icon: <Icon.Graph /> },
     { to: "/app/ask", label: "Ask", icon: <Icon.Ask /> },
@@ -197,12 +198,17 @@ function Shell({ children }: { children: ReactNode }) {
             </Link>
           ))}
           <div className="foot">
-            Local-first. One SQLite file on this machine.
+            {readOnly ? "Public read-only demo. Atlas data resets on restart." : "Local-first. One SQLite file on this machine."}
             <br />
             {health?.gemini ? "Gemini synthesis on." : "No paid APIs in use."}
           </div>
         </nav>
         <main className="main" id="main" tabIndex={-1}>
+          {readOnly ? (
+            <div className="alert alert-info" role="note" style={{ marginBottom: 16 }}>
+              Read-only demo with the fictional Atlas team. Browse the graph, ask questions and travel through time. Changes such as resolving a conflict are turned off here; run MemoryMesh locally to try them.
+            </div>
+          ) : null}
           {loadError ? (
             <div className="alert alert-error" role="alert">
               {loadError}

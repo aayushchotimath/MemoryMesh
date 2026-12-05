@@ -1,0 +1,24 @@
+# Render Blueprint: the read-only public demo (Atlas data only).
+# One free web service builds the React app and runs the Python API.
+# The full writable app is for local use only; see SUBMISSION/DEPLOYMENT.md.
+services:
+  - type: web
+    name: memorymesh-demo
+    runtime: python
+    plan: free
+    branch: phase-3-readiness
+    autoDeployTrigger: commit
+    buildCommand: pip install -r requirements-web.txt && cd web && npm ci --include=dev && npm run build
+    startCommand: python -m memorymesh.api
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: PYTHONPATH
+        value: src
+      - key: MEMORYMESH_DEMO_MODE
+        value: read_only
+      - key: MEMORYMESH_HOST
+        value: 0.0.0.0
+      - key: MEMORYMESH_PROJECT
+        value: atlas
