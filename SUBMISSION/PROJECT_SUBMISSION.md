@@ -3,7 +3,7 @@
 **Understand any codebase. Remember why it works.**
 
 - Repository: <https://github.com/aayushchotimath/MemoryMesh> (private)
-- Live demo: `<DEMO_URL — not hosted; see DEPLOYMENT.md>`
+- Live demo: <https://memorymesh-demo.onrender.com> (read-only Atlas demo; first visit after 15 idle minutes takes about a minute)
 - Demo video: `<VIDEO_URL>`
 - Version: 2.0.0 · Licence: Apache-2.0 · Status as of 2026-12-05: local-first prototype
 

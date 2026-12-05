@@ -27,7 +27,7 @@ Nothing is silently overwritten: superseded, retracted, and rejected material
 stays in the ledger and remains inspectable.
 
 **Submission pack:** [`SUBMISSION/`](SUBMISSION/) — project summary, demo script,
-test results, deployment status and AI disclosure. Live demo: `<DEMO_URL>` ·
+test results, deployment status and AI disclosure. Live demo (read-only): <https://memorymesh-demo.onrender.com> ·
 Video: `<VIDEO_URL>`. The full app is local-only. The public demo runs in a
 separate **read-only demo mode** (`MEMORYMESH_DEMO_MODE=read_only`) with fresh
 Atlas data, and the API refuses every write. It is configured for Render's free

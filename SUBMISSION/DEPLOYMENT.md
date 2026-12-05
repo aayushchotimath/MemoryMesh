@@ -9,7 +9,7 @@ MemoryMesh runs in two separate modes:
 | Writes | All features: map repositories, add claims, resolve conflicts | **Refused by the API** (HTTP 403) |
 | Setting | `MEMORYMESH_DEMO_MODE` unset | `MEMORYMESH_DEMO_MODE=read_only` |
 
-Demo URL: `<DEMO_URL>` (filled in once deployed and checked).
+Demo URL: <https://memorymesh-demo.onrender.com> (Render free plan; deployed from `phase-3-readiness` and checked on 2026-12-06).
 
 The writable app has no authentication and must never be hosted. Everything under
 "Blockers" below still applies to it.

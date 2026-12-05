@@ -1,5 +1,36 @@
 # Test results
 
+## 2026-12-06 — public demo at https://memorymesh-demo.onrender.com
+
+Deployed with the Render Blueprint (`render.yaml`, free plan) from branch
+`phase-3-readiness` at commit `99ec8d4`. Checked from this machine over HTTPS:
+
+- `/api/health` → 200, `read_only: true`, chain verified, no Gemini key or GitHub token.
+- Projects: Atlas only (6 facts). Overview: 1 open conflict, 18 events, chain verified.
+- Graph: 6 nodes and 4 edges now.
+  - As of 2026-10-05: `backend`, `Python 3.10`.
+  - As known on 2026-10-22: shows `Redis`, not Valkey.
+- Snapshot 2026-10-12: as of → Python 3.12; as known → Python 3.10.
+- Timeline and the audit events load, and the chain is verified.
+- Ask:
+  - the Python question → 3 cited facts;
+  - "Which message queue do we use?" → `insufficient_evidence: true`.
+- Pages `/`, `/app`, `/app/graph`, `/app/ask`, `/app/memory` and `/app/conflicts`
+  → 200. The JS and CSS bundles load, and their hashes match the local build checked in the browser.
+- Writes → all **403**:
+  - conflict resolve and defer;
+  - `demo/seed` reset;
+  - claims, extract, Graphify import;
+  - repository metadata and ingest;
+  - `DELETE`.
+
+  Afterwards, still 1 open conflict, 18 events and a verified chain.
+- `http://` → 301 to `https://`. `/fonts/Helvetica.ttf` returns the HTML page, not a font file.
+
+Not checked: rendering of the deployed pages in a browser. The browser pane was
+blocked by an open sign-in pop-up. The identical bundle was checked in a browser
+against the local demo-mode server.
+
 ## 2026-12-06 — read-only demo mode and Render configuration
 
 | Check | Command | Result |
