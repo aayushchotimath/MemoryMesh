@@ -1,7 +1,7 @@
 # AI disclosure
 
-Only details verified in the code or in this project's working sessions are
-listed. Items the author needs to confirm are marked **[confirm]**.
+Only details verified in the code, in this project's working sessions, or
+stated by the author are listed.
 
 ## AI inside the product
 
@@ -41,14 +41,15 @@ Gemini is used only if `GEMINI_API_KEY` is set. It is called over HTTPS at
   API. It also prepared this Phase 3 readiness branch: running checks, the
   packaging fix and its tests, and these documents. Claude models used across
   those sessions: Claude Opus 5.5, Claude Sonnet 5.5 and Claude Haiku 5.5.
-- **Earlier phases:** the repository contains `ANTIGRAVITY_HANDOVER.md`, a handover
-  written for Google Antigravity. This suggests it was used in earlier phases.
-  **[confirm]** which tool and models built Phase 0–1.
-- Design skills used in Phase 2: an Impeccable design-review hook (its cache was
-  in `.impeccable/`) and design-guidance skills. These guided the work; they are
-  not runtime dependencies.
-- **[confirm]** any other AI tools used (code completion, image generation for
-  `UID/` references, writing help).
+- **Google Antigravity and OpenCode** were also used as AI coding assistants
+  during development, including the earlier phases.
+- **Submission materials:** Claude Code drafted the slide deck, the walkthrough
+  video script and edit, and these documents. The video narration is synthetic
+  speech generated offline with Piper (a text-to-speech model); the screen
+  recordings are the author's own.
+- Design skills used in Phase 2: an Impeccable design-review hook and
+  design-guidance skills. These guided the work; they are not runtime
+  dependencies and are not included in this repository.
 
 The author reviewed and directed all AI-generated changes. Test and demo results
 in `TEST_RESULTS.md` come from commands actually run, not from model output.

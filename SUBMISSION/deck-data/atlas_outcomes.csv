@@ -1,0 +1,7 @@
+outcome,first_run,re_run
+ADD,2,0
+SUPERSEDE,2,0
+COEXIST,1,0
+CONFLICT,1,0
+REJECT,1,0
+DUPLICATE,0,7

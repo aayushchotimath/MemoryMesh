@@ -1,0 +1,11 @@
+measure,value
+repository,encode/starlette
+commit,3b1f01ec1e1900837158b08651377a41d25e9817
+files_discovered,152
+files_processed,121
+files_skipped,32
+duration_seconds,11.38
+facts,7868
+facts_with_source,7868
+entities,2505
+evidence_records,7453

@@ -1,0 +1,8 @@
+claim,source,true_from,recorded_on,outcome
+backend uses Python 3.10,docs/adr/ADR-001,2026-10-01,2026-10-01,ADD
+backend uses Python 3.12,docs/adr/ADR-012,2026-10-12,2026-10-13,SUPERSEDE
+legacy-worker uses Python 3.10,docs/legacy-worker.md,2026-10-15,2026-10-15,COEXIST
+backend still on Python 3.10,slack thread (untrusted),2026-10-18,2026-10-18,CONFLICT
+cache uses Redis,docs/adr/ADR-020,2026-10-20,2026-10-20,ADD
+cache uses Valkey,docs/adr/ADR-022,2026-10-22,2026-10-23,SUPERSEDE
+cache uses Memcached (rumour),none,2026-10-23,2026-10-23,REJECT

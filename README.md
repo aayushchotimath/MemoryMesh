@@ -193,8 +193,8 @@ A step-by-step walkthrough is in [`demo/scenario.md`](demo/scenario.md).
 
 ## The web app
 
-The Phase 2 web app replaces the Streamlit UI as the main interface. Brand,
-voice and design system: [`docs/PHASE2_BRAND_AND_DESIGN.md`](docs/PHASE2_BRAND_AND_DESIGN.md).
+The Phase 2 web app replaces the Streamlit UI as the main interface. Its design
+tokens and components live in `web/src/styles.css`.
 
 | Route | Screen | What it does |
 |---|---|---|
@@ -255,7 +255,6 @@ the cited lines. Every screen reads real data from the API; there is no mock dat
    (`Commit Comparison & History`).
 
 See [`BACKEND_ARCHITECTURE_AND_WORKFLOW.md`](BACKEND_ARCHITECTURE_AND_WORKFLOW.md)
-and [`BACKEND_ARCHITECTURE_AND_WORKFLOW.docx`](BACKEND_ARCHITECTURE_AND_WORKFLOW.docx)
 for detailed backend documentation and visual workflow diagrams.
 
 ---
@@ -331,13 +330,13 @@ multi-valued.
 ```text
 app.py                         Legacy Streamlit UI
 policies.yaml                  Predicate cardinality and arbitration policy
-web/                           React 18 + TypeScript + Vite web app (see docs/PHASE2_BRAND_AND_DESIGN.md)
+web/                           React 18 + TypeScript + Vite web app
   src/pages/                   Home, Overview, Ingest, Explorer, Graph, Ask, Memory, Conflicts
   src/styles.css               Design system tokens and components
   src/GraphCanvas.tsx          Cytoscape wrapper
 helvetica-255/                 Licensed Helvetica files served at /fonts (git-ignored; falls back to Arial)
 SUBMISSION/                    Phase 3 submission pack (summary, demo script, tests, deployment, AI disclosure)
-docs/PHASE2_BRAND_AND_DESIGN.md  Audit, positioning, voice, design system, IA
+docs/diagrams/                 Architecture, arbitration and repository pipeline diagrams
 src/memorymesh/
   __init__.py                  Version (2.0.0), OUTCOMES, status constants
   api.py                       Starlette JSON API + background ingestion jobs + SPA host
@@ -486,8 +485,22 @@ and `THIRD_PARTY_NOTICES.md` for required attributions.
 Graphify — Copyright 2026 Safi Shamsi and the Graphify contributors — is
 licensed under Apache-2.0 with MIT-licensed legacy portions. MemoryMesh
 implements a compatible `graph.json` format and independently implements its
-memory design; it does not vendor Graphify source. MemoryMesh is not affiliated
-with or endorsed by Graphify Labs.
+memory design; it does not vendor Graphify source. `src/memorymesh/ids.py` and
+the export invariants in `src/memorymesh/export.py` are adapted from Graphify
+(Apache-2.0). MemoryMesh is not affiliated with or endorsed by Graphify Labs.
+
+This project is not affiliated with other open-source projects that use the
+name MemoryMesh (for example the `memorymesh` package on PyPI).
+
+### Related work
+
+Temporal agent memory is an active area. Zep's Graphiti also keeps bi-temporal
+edges and invalidates contradicted facts instead of deleting them, and recent
+papers study bitemporal contradiction handling (for example TOKI, arXiv
+2606.06240). MemoryMesh's own contribution is the combination described above:
+six explicit ingestion outcomes, deterministic and explainable arbitration that
+leaves the final call to a person, a hash-chained ledger, and repository
+mapping that cites file and line.
 
 Cytoscape.js is bundled under the MIT License; see
 `assets/CYTOSCAPE_LICENSE.txt`.

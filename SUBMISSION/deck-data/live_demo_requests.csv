@@ -1,0 +1,28 @@
+method,path,group,status
+GET,/api/projects,read,200
+GET,/api/overview?project=atlas,read,200
+GET,/api/graph?project=atlas,read,200
+GET,/api/graph?mode=as_of&date=2026-10-05,read,200
+GET,/api/graph?mode=as_known&date=2026-10-22,read,200
+GET,/api/timeline?project=atlas,read,200
+GET,/api/snapshot?date=2026-10-12,read,200
+GET,/api/events?project=atlas,read,200
+GET,/api/conflicts?project=atlas,read,200
+POST,/api/ask (Python question),read,200
+POST,/api/ask (message queue question),read,200
+GET,/api/health,read,200
+GET,/,read,200
+GET,/app,read,200
+GET,/app/graph,read,200
+GET,/app/ask,read,200
+GET,/app/memory,read,200
+GET,/app/conflicts,read,200
+POST,/api/conflicts/{id}/resolve,write,403
+POST,/api/conflicts/{id}/defer,write,403
+POST,/api/demo/seed (reset),write,403
+POST,/api/claims,write,403
+POST,/api/extract (record),write,403
+POST,/api/graphify/import,write,403
+POST,/api/repo/metadata,write,403
+POST,/api/repo/ingest,write,403
+DELETE,/api/facts,write,403

@@ -51,7 +51,7 @@ MemoryMesh is a **temporal, conflict-aware engineering knowledge memory system**
 
 ## 2. Part A — Graphify as it exists (verified)
 
-This section summarizes the substrate MemoryMesh can reuse. Details and citations are in `GRAPH_REPORT.md`.
+This section summarizes the substrate MemoryMesh can reuse. Attribution is in `NOTICE` and `THIRD_PARTY_NOTICES.md`.
 
 ### 2.1 Runtime shape
 
@@ -632,14 +632,11 @@ memorymesh/
 │   ├── scenario.md
 │   ├── run_demo.py
 │   └── expected_output.md
-└── docs/
-    ├── GRAPH_REPORT.md
+└── (repository root)
     ├── ARCHITECTURE.md
     ├── GRAPH_SCHEMA.md
-    ├── REUSABLE_COMPONENTS.md
     ├── MEMORY_ARBITRATION_DESIGN.md
-    ├── IMPLEMENTATION_PLAN.md
-    └── ANTIGRAVITY_HANDOVER.md
+    └── BACKEND_ARCHITECTURE_AND_WORKFLOW.md
 ```
 
 ---

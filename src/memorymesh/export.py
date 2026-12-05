@@ -1,4 +1,8 @@
-"""Export Graphify-compatible graph.json and fact JSONL."""
+"""Export Graphify-compatible graph.json and fact JSONL.
+
+The graph.json serialization invariants are adapted from graphify/export.py
+(Apache-2.0); modified for MemoryMesh facts. See NOTICE for attribution.
+"""
 
 from __future__ import annotations
 

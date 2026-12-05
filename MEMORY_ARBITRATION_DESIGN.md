@@ -5,7 +5,7 @@
 
 **Purpose:** Specify how MemoryMesh represents time, provenance, contradiction, and resolution — the semantics that distinguish it from Graphify.
 
-**Read with:** `GRAPH_SCHEMA.md` (storage), `ARCHITECTURE.md` (system), `IMPLEMENTATION_PLAN.md` (build order).
+**Read with:** `GRAPH_SCHEMA.md` (storage), `ARCHITECTURE.md` (system).
 
 ---
 

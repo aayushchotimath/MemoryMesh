@@ -164,20 +164,20 @@ erDiagram
 
 | Backend File | Responsibility |
 | --- | --- |
-| [`src/memorymesh/db.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/db.py) | SQLite connection (`WAL`, `synchronous=NORMAL`, foreign keys) & Schema v1/v2 migrations |
-| [`src/memorymesh/events.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/events.py) | Append-only SHA-256 hash-chained event ledger & `verify_chain()` tamper audit |
-| [`src/memorymesh/store.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/store.py) | Write path: `record_fact()`, high-throughput `record_facts_batch()`, `expire_facts()` |
-| [`src/memorymesh/arbitration.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/arbitration.py) | 5-factor conflict recommendation scoring, resolution, and deferral audit events |
-| [`src/memorymesh/policy.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/policy.py) | Policy loader for [`policies.yaml`](file:///C:/Users/Aayush/Desktop/MemoryMesh/policies.yaml) |
-| [`src/memorymesh/query.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/query.py) | Current, `as_of`, `as_known`, timeline, claim search, and provenance APIs |
-| [`src/memorymesh/graph.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/graph.py) | NetworkX `MultiDiGraph`, Cytoscape JSON, and SQL-bounded `project_subgraph()` |
-| [`src/memorymesh/export.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/export.py) & [`src/memorymesh/graphify.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/graphify.py) | Round-trip Graphify `graph.json` export & import adapters |
-| [`src/memorymesh/extract.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/extract.py) | Conservative rule-based prose extractor + optional Gemini API extractor |
-| [`src/memorymesh/repo/git_connector.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/repo/git_connector.py) | GitHub metadata/ls-remote, shallow long-path clone, diffing, `redact_secrets()` |
-| [`src/memorymesh/repo/preprocess.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/repo/preprocess.py) | `.gitignore`, binary/vendor filter, language/monorepo detection, `max_files` caps |
-| [`src/memorymesh/repo/parsers/`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/repo/parsers/base.py) & [`docs_config.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/repo/docs_config.py) | Pluggable Python AST, JS/TS, Go, Java, manifest, CI, Docker, OpenAPI, Markdown parsers |
-| [`src/memorymesh/repo/ingestor.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/repo/ingestor.py) | Incremental SHA-256 pipeline, parallel parsing, FTS5 + embedding indexing |
-| [`src/memorymesh/ai.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/ai.py) & [`src/memorymesh/repo_query.py`](file:///C:/Users/Aayush/Desktop/MemoryMesh/src/memorymesh/repo_query.py) | Local/Gemini embeddings, hybrid Q&A, BFS impact analysis, snapshot diffing |
+| [`src/memorymesh/db.py`](src/memorymesh/db.py) | SQLite connection (`WAL`, `synchronous=NORMAL`, foreign keys) & Schema v1/v2 migrations |
+| [`src/memorymesh/events.py`](src/memorymesh/events.py) | Append-only SHA-256 hash-chained event ledger & `verify_chain()` tamper audit |
+| [`src/memorymesh/store.py`](src/memorymesh/store.py) | Write path: `record_fact()`, high-throughput `record_facts_batch()`, `expire_facts()` |
+| [`src/memorymesh/arbitration.py`](src/memorymesh/arbitration.py) | 5-factor conflict recommendation scoring, resolution, and deferral audit events |
+| [`src/memorymesh/policy.py`](src/memorymesh/policy.py) | Policy loader for [`policies.yaml`](policies.yaml) |
+| [`src/memorymesh/query.py`](src/memorymesh/query.py) | Current, `as_of`, `as_known`, timeline, claim search, and provenance APIs |
+| [`src/memorymesh/graph.py`](src/memorymesh/graph.py) | NetworkX `MultiDiGraph`, Cytoscape JSON, and SQL-bounded `project_subgraph()` |
+| [`src/memorymesh/export.py`](src/memorymesh/export.py) & [`src/memorymesh/graphify.py`](src/memorymesh/graphify.py) | Round-trip Graphify `graph.json` export & import adapters |
+| [`src/memorymesh/extract.py`](src/memorymesh/extract.py) | Conservative rule-based prose extractor + optional Gemini API extractor |
+| [`src/memorymesh/repo/git_connector.py`](src/memorymesh/repo/git_connector.py) | GitHub metadata/ls-remote, shallow long-path clone, diffing, `redact_secrets()` |
+| [`src/memorymesh/repo/preprocess.py`](src/memorymesh/repo/preprocess.py) | `.gitignore`, binary/vendor filter, language/monorepo detection, `max_files` caps |
+| [`src/memorymesh/repo/parsers/`](src/memorymesh/repo/parsers/base.py) & [`docs_config.py`](src/memorymesh/repo/docs_config.py) | Pluggable Python AST, JS/TS, Go, Java, manifest, CI, Docker, OpenAPI, Markdown parsers |
+| [`src/memorymesh/repo/ingestor.py`](src/memorymesh/repo/ingestor.py) | Incremental SHA-256 pipeline, parallel parsing, FTS5 + embedding indexing |
+| [`src/memorymesh/ai.py`](src/memorymesh/ai.py) & [`src/memorymesh/repo_query.py`](src/memorymesh/repo_query.py) | Local/Gemini embeddings, hybrid Q&A, BFS impact analysis, snapshot diffing |
 
 ---
 

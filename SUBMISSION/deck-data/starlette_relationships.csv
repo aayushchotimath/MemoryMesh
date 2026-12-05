@@ -1,0 +1,10 @@
+relationship,facts
+calls,4796
+defines,1530
+imports,824
+tested_by,401
+contains,127
+documented_by,123
+inherits,60
+configured_by,5
+depends_on,2

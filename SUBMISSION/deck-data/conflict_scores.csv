@@ -1,0 +1,7 @@
+factor,weight,adr012_python_3_12,slack_python_3_10
+authority,0.40,0.90,0.35
+recency,0.25,0.9036,0.9128
+confidence,0.20,0.95,0.55
+corroboration,0.10,0.3333,0.3333
+specificity,0.05,1.00,1.00
+weighted_score,,0.8592,0.5615
