@@ -27,9 +27,17 @@ Deployed with the Render Blueprint (`render.yaml`, free plan) from branch
   Afterwards, still 1 open conflict, 18 events and a verified chain.
 - `http://` → 301 to `https://`. `/fonts/Helvetica.ttf` returns the HTML page, not a font file.
 
-Not checked: rendering of the deployed pages in a browser. The browser pane was
-blocked by an open sign-in pop-up. The identical bundle was checked in a browser
-against the local demo-mode server.
+Checked in a browser on the live site (after the docs redeploy, commit `0a538c9`):
+
+- The read-only banner shows on every page, and "Add to memory" is hidden.
+- **Graph** renders. "True on 5 Oct 2026" shows backend → Python 3.10 as a dotted history link.
+- **Ask**: the Python question returns both contested claims and the legacy-worker
+  fact, each with its source.
+- **Memory**: the timeline lists all 6 facts with both dates. The audit log shows
+  "Ledger verified" and 18 events.
+- **Conflicts**: the open conflict shows its factor bars, scores (0.859 vs 0.561) and
+  recommendation. Clicking **Keep "Python 3.12"** shows "This is a read-only public
+  demo…" and the conflict stays open.
 
 ## 2026-12-06 — read-only demo mode and Render configuration
 
