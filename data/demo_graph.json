@@ -1,0 +1,215 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "schema_version": 1,
+    "generator": "memorymesh",
+    "generated_at": "2026-12-05T10:52:04Z",
+    "memorymesh": {
+      "schema_version": 1,
+      "project_id": "atlas",
+      "as_of": null,
+      "as_known": null,
+      "event_watermark": 18,
+      "node_count": 6,
+      "edge_count": 4
+    }
+  },
+  "nodes": [
+    {
+      "id": "ent_228ac8984a32dd975f5b",
+      "label": "backend",
+      "file_type": "concept",
+      "source_file": "docs/adr/ADR-012-python-312-migration.md",
+      "source_location": "Section 3: Rollout",
+      "community": null,
+      "community_name": null,
+      "norm_label": "backend",
+      "memorymesh": {
+        "entity_type": "service",
+        "status": "active",
+        "contested": true,
+        "fact_count": 2
+      }
+    },
+    {
+      "id": "ent_04c12a2de313b66bb440",
+      "label": "Python 3.12",
+      "file_type": "concept",
+      "source_file": "docs/adr/ADR-012-python-312-migration.md",
+      "source_location": "Section 3: Rollout",
+      "community": null,
+      "community_name": null,
+      "norm_label": "python_3.12",
+      "memorymesh": {
+        "entity_type": "technology",
+        "status": "active",
+        "contested": true,
+        "fact_count": 1
+      }
+    },
+    {
+      "id": "ent_c42c6c50bbbf3c794f2d",
+      "label": "legacy-worker",
+      "file_type": "concept",
+      "source_file": "docs/legacy-worker.md",
+      "source_location": "Runtime pinning",
+      "community": null,
+      "community_name": null,
+      "norm_label": "legacy-worker",
+      "memorymesh": {
+        "entity_type": "service",
+        "status": "active",
+        "contested": false,
+        "fact_count": 1
+      }
+    },
+    {
+      "id": "ent_97ed80b24c11402414d9",
+      "label": "Python 3.10",
+      "file_type": "concept",
+      "source_file": "docs/legacy-worker.md",
+      "source_location": "Runtime pinning",
+      "community": null,
+      "community_name": null,
+      "norm_label": "python_3.10",
+      "memorymesh": {
+        "entity_type": "technology",
+        "status": "active",
+        "contested": true,
+        "fact_count": 2
+      }
+    },
+    {
+      "id": "ent_616c43a9adfb1e7cf347",
+      "label": "cache",
+      "file_type": "concept",
+      "source_file": "docs/adr/ADR-022-valkey-migration.md",
+      "source_location": "Section 3: Cutover",
+      "community": null,
+      "community_name": null,
+      "norm_label": "cache",
+      "memorymesh": {
+        "entity_type": "service",
+        "status": "active",
+        "contested": false,
+        "fact_count": 1
+      }
+    },
+    {
+      "id": "ent_0e8ec7a3385039d0e5ea",
+      "label": "Valkey",
+      "file_type": "concept",
+      "source_file": "docs/adr/ADR-022-valkey-migration.md",
+      "source_location": "Section 3: Cutover",
+      "community": null,
+      "community_name": null,
+      "norm_label": "valkey",
+      "memorymesh": {
+        "entity_type": "technology",
+        "status": "active",
+        "contested": false,
+        "fact_count": 1
+      }
+    }
+  ],
+  "links": [
+    {
+      "source": "ent_228ac8984a32dd975f5b",
+      "target": "ent_04c12a2de313b66bb440",
+      "relation": "uses_runtime",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "docs/adr/ADR-012-python-312-migration.md",
+      "source_location": "Section 3: Rollout",
+      "weight": 1.0,
+      "also_seen": [],
+      "context": "env=production",
+      "_src": "ent_228ac8984a32dd975f5b",
+      "_tgt": "ent_04c12a2de313b66bb440",
+      "memorymesh": {
+        "fact_id": "fact_4f7dff0b9981444e8239",
+        "status": "contested",
+        "valid_from": "2026-10-12",
+        "valid_to": null,
+        "recorded_at": "2026-10-13T09:30:00.000000Z",
+        "evidence_count": 1,
+        "contested": true,
+        "statement": "Production backend migrated from Python 3.10 to Python 3.12."
+      }
+    },
+    {
+      "source": "ent_228ac8984a32dd975f5b",
+      "target": "ent_97ed80b24c11402414d9",
+      "relation": "uses_runtime",
+      "confidence": "INFERRED",
+      "confidence_score": 0.55,
+      "source_file": "slack://atlas-eng/threads/2026-10-18-runtime",
+      "source_location": "msg-142",
+      "weight": 1.0,
+      "also_seen": [],
+      "context": "env=production",
+      "_src": "ent_228ac8984a32dd975f5b",
+      "_tgt": "ent_97ed80b24c11402414d9",
+      "memorymesh": {
+        "fact_id": "fact_b6288ae331be4b4db359",
+        "status": "contested",
+        "valid_from": "2026-10-18",
+        "valid_to": null,
+        "recorded_at": "2026-10-18T16:45:00.000000Z",
+        "evidence_count": 1,
+        "contested": true,
+        "statement": "A teammate claims production still uses Python 3.10."
+      }
+    },
+    {
+      "source": "ent_c42c6c50bbbf3c794f2d",
+      "target": "ent_97ed80b24c11402414d9",
+      "relation": "uses_runtime",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.9,
+      "source_file": "docs/legacy-worker.md",
+      "source_location": "Runtime pinning",
+      "weight": 1.0,
+      "also_seen": [],
+      "context": "env=production",
+      "_src": "ent_c42c6c50bbbf3c794f2d",
+      "_tgt": "ent_97ed80b24c11402414d9",
+      "memorymesh": {
+        "fact_id": "fact_d4bf03713c7d4158af16",
+        "status": "asserted",
+        "valid_from": "2026-10-15",
+        "valid_to": null,
+        "recorded_at": "2026-10-15T10:15:00.000000Z",
+        "evidence_count": 1,
+        "contested": false,
+        "statement": "Legacy worker still requires Python 3.10."
+      }
+    },
+    {
+      "source": "ent_616c43a9adfb1e7cf347",
+      "target": "ent_0e8ec7a3385039d0e5ea",
+      "relation": "uses_cache",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.94,
+      "source_file": "docs/adr/ADR-022-valkey-migration.md",
+      "source_location": "Section 3: Cutover",
+      "weight": 1.0,
+      "also_seen": [],
+      "context": "env=production",
+      "_src": "ent_616c43a9adfb1e7cf347",
+      "_tgt": "ent_0e8ec7a3385039d0e5ea",
+      "memorymesh": {
+        "fact_id": "fact_8f4959b22ea1402891f6",
+        "status": "asserted",
+        "valid_from": "2026-10-22",
+        "valid_to": null,
+        "recorded_at": "2026-10-23T08:45:00.000000Z",
+        "evidence_count": 1,
+        "contested": false,
+        "statement": "Production cache replaced Redis with Valkey."
+      }
+    }
+  ],
+  "hyperedges": []
+}

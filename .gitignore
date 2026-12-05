@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/graph.json
+data/export_*.json
+.DS_Store
+web/node_modules/
+web/dist/
+
+# Licensed font files: do not redistribute
+helvetica-255/
+.env
+.env.*

@@ -1,0 +1,123 @@
+# MemoryMesh arbitration policy.
+# Deterministic by default. Conflicts are opened for review; auto_resolve is off.
+defaults:
+  min_conflict_confidence: 0.30
+  min_score: 0.55
+  min_margin: 0.15
+  human_margin: 0.25
+  auto_resolve: false
+  allow_llm: false
+  half_life_days:
+    stable: null
+    evolving: 365
+    volatile: 90
+
+predicates:
+  uses_runtime:
+    cardinality: one
+    conflict_mode: exclusive
+    volatility: evolving
+    arbitration: authority_then_recency
+    description: Runtime or language version used by a component
+  uses_cache:
+    cardinality: one
+    conflict_mode: exclusive
+    volatility: evolving
+    arbitration: authority_then_recency
+    description: Cache technology used by a component
+  uses_database:
+    cardinality: one
+    conflict_mode: exclusive
+    volatility: evolving
+    arbitration: authority_then_recency
+    description: Primary database used by a component
+  owned_by:
+    cardinality: one
+    conflict_mode: exclusive
+    volatility: evolving
+    arbitration: manual
+    description: Team or owner responsible for a component
+  status:
+    cardinality: one
+    conflict_mode: exclusive
+    volatility: volatile
+    arbitration: recency
+    description: Operational status
+  deployed_on:
+    cardinality: many
+    conflict_mode: multi
+    volatility: evolving
+    arbitration: authority
+    description: Deployment target
+  depends_on:
+    cardinality: many
+    conflict_mode: multi
+    volatility: evolving
+    arbitration: confidence
+    description: Dependency relationship
+  has_tag:
+    cardinality: many
+    conflict_mode: multi
+    volatility: stable
+    arbitration: confidence
+    description: Classification tag
+  calls:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: Code call edge imported from Graphify
+  imports:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: Code import edge imported from Graphify or AST
+  contains:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: Repository, directory, or module containment edge
+  defines:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: File or class defines a symbol, method, or endpoint
+  inherits:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: Class or type inheritance relationship
+  implements:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: Class or struct implements an interface or protocol
+  configured_by:
+    cardinality: many
+    conflict_mode: multi
+    volatility: evolving
+    arbitration: recency
+    description: Component configured by a config, manifest, workflow, or env file
+  documented_by:
+    cardinality: many
+    conflict_mode: multi
+    volatility: evolving
+    arbitration: confidence
+    description: Entity documented by a README, guide, or ADR
+  tested_by:
+    cardinality: many
+    conflict_mode: none
+    volatility: stable
+    arbitration: confidence
+    description: Module or symbol exercised by a test file or test case
+  modified_by:
+    cardinality: many
+    conflict_mode: none
+    volatility: evolving
+    arbitration: recency
+    description: File or symbol modified by a repository commit

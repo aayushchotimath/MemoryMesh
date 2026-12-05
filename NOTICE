@@ -1,0 +1,25 @@
+MemoryMesh
+Temporal, conflict-aware engineering knowledge memory
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party attributions
+------------------------
+
+Graphify
+Copyright 2026 Safi Shamsi and the Graphify contributors.
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Portions of this software were contributed under the MIT License prior to the
+relicensing and remain available under those terms. The original MIT license
+text is retained in LICENSE-MIT.
+
+MemoryMesh is an independent project. It is not affiliated with, sponsored by,
+or endorsed by Graphify Labs. The Graphify name is used only for attribution
+and to describe interoperability with the graph.json format.
+
+Cytoscape.js
+Copyright (c) 2016-2024, The Cytoscape Consortium.
+Distributed under the MIT License. The bundled copy is assets/cytoscape.min.js;
+its license text is retained in assets/CYTOSCAPE_LICENSE.txt.

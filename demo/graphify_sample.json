@@ -1,0 +1,90 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "schema_version": 1,
+    "generator": "graphify",
+    "note": "Small sample of a Graphify graph.json envelope for the fictional Atlas project."
+  },
+  "nodes": [
+    {
+      "id": "backend",
+      "label": "backend",
+      "file_type": "code",
+      "source_file": "src/backend/main.py",
+      "source_location": "L1",
+      "community": 1,
+      "community_name": "backend"
+    },
+    {
+      "id": "cache",
+      "label": "cache",
+      "file_type": "code",
+      "source_file": "src/cache/client.py",
+      "source_location": "L1",
+      "community": 2,
+      "community_name": "cache"
+    },
+    {
+      "id": "python312",
+      "label": "Python 3.12",
+      "file_type": "concept",
+      "source_file": "src/backend/runtime.py",
+      "source_location": "L3",
+      "community": 1,
+      "community_name": "backend"
+    },
+    {
+      "id": "valkey",
+      "label": "Valkey",
+      "file_type": "concept",
+      "source_file": "src/cache/client.py",
+      "source_location": "L8",
+      "community": 2,
+      "community_name": "cache"
+    }
+  ],
+  "links": [
+    {
+      "source": "backend",
+      "target": "python312",
+      "relation": "uses_runtime",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.97,
+      "source_file": "src/backend/runtime.py",
+      "source_location": "L3",
+      "context": "env=production"
+    },
+    {
+      "source": "cache",
+      "target": "valkey",
+      "relation": "uses_cache",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.95,
+      "source_file": "src/cache/client.py",
+      "source_location": "L8",
+      "context": "env=production"
+    },
+    {
+      "source": "backend",
+      "target": "cache",
+      "relation": "depends_on",
+      "confidence": "INFERRED",
+      "confidence_score": 0.80,
+      "source_file": "src/backend/main.py",
+      "source_location": "L12",
+      "context": "env=production"
+    },
+    {
+      "source": "backend",
+      "target": "cache",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.99,
+      "source_file": "src/backend/main.py",
+      "source_location": "L13",
+      "context": "env=production"
+    }
+  ],
+  "hyperedges": []
+}
